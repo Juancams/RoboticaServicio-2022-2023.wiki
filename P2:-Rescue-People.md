@@ -6,7 +6,7 @@ La intención de esta práctica es hacer que un dron, el cual se encuentra en un
 ## Sistema
 Para resolver este problema, haré uso de una máquina de estados, en la que el dron tendrá varias tareas y acabará cuando haya completado todas.
 
-El funcionamiento principal del dron es realizar un despegue, moverse a la zona que se nos ha indicado quee stá la gente, explorar esa zona indicando donde se encuentras las personas y por último regresar al bote para informar.
+El funcionamiento principal del dron es realizar un despegue, moverse a la zona que se nos ha indicado que está la gente, explorar esa zona indicando donde se encuentras las personas y por último regresar al bote para informar.
 
 ![](https://github.com/Juancams/RoboticaServicio-2021-2022/blob/main/P2/estados.png?raw=true)
 
