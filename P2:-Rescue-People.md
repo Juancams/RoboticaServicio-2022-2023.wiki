@@ -1,10 +1,10 @@
 ![](https://github.com/Juancams/RoboticaServicio-2021-2022/blob/main/P2/portada.png?raw=true)
 
 ## Introducción
-La intención de esta práctica es hacer que un dron, el cual se encuentra en una lancha, vuele a una zona conicida y la explore en busca de personas que han sufrido un accidente maritimo. El objetivo es que localice a esas personas, situandolas en el mapa.
+La intención de esta práctica es hacer que un dron, el cual se encuentra en una lancha, vuele a una zona conocida y la explore en busca de personas que han sufrido un accidente maritimo. El objetivo es que localice a esas personas, situandolas en el mapa. Al final, indicará la cantidad de personas encontradas
 
 ## Sistema
-Para resolver este problema, haré uso de una máquina de estados secuencial, en la que el dron tendrá varias tareas y acabará cuando haya completado todas.
+Para resolver este problema, haré uso de una máquina de estados, en la que el dron tendrá varias tareas y acabará cuando haya completado todas.
 
 El funcionamiento principal del dron es realizar un despegue, moverse a la zona que se nos ha indicado quee stá la gente, explorar esa zona indicando donde se encuentras las personas y por último regresar al bote para informar.
 
@@ -24,29 +24,24 @@ Utilizaremos open CV para reconocer a las personas, y existen dos formas de reso
 1. Mediante un filtro de color.
 2. Mediante un sistema de detección de caras.
 
+En este caso, yo he tomado la via del filtro de color. Si detecto un cuerpo grande (no solo un trozo como por ejemplo brazo, pierna, etc...) en mi imagen, he encontrado una persona.
+
 ### Movimiento
 El movimiento del robot, en mi caso, se resolvera con control por posición. De esta forma, le podría indicar a nuestro dron diferentes puntos de busqueda.
 
 Otra forma de resolver el problema es realizando una espiral desde el centro del accidente. En este caso, habría que utilizar un sistema de control por velocidad o mixed.
 
 ### Algoritmo de busqueda
-Tal y como he comentado anteriormente, se me han ocurrido dos formas de resolver este problema:
+Tal y como he comentado anteriormente, utilizo un filtro de color para detectar personas. Para recorrer la zona, estimo una zona de busqueda, el cual es mas o menos un cuadrado formado a partir del punto central donde se ha comunicado que hay personas. Empezando desde una esquina, empiezo a hacer un barrido por todo ese cuadrado.
 
-1. Puntos de busqueda
-2. Sistema de detección de caras.
-
-Utilizando esta primera forma, conociendo el centro (X,Y), formo una zona de busqueda en torno a esos puntos, como por ejemplo (X-10,X+10)(Y-10,Y+10). Visualmente, el resultado sería el siguiente:
-
-![](https://github.com/Juancams/RoboticaServicio-2021-2022/blob/main/P2/zona.png?raw=true)
-
-Ahora, para realizar la busqueda, iremos recorriendo puntos dentro de esa zona que hemos formado, dandole valores a X e Y. Un ejemplo del recorrido que realizaría nuestro dron es el siguiente:
-
-![](https://github.com/Juancams/RoboticaServicio-2021-2022/blob/main/P2/busqueda.png?raw=true)
+Una vez encontrada a la persona, me guardo el lugar desde el que la he visto y esas son las coordenadas que nos guardaremos. Si vuelvo a pasar por esa zona, o detecto a una persona bastante cercana, la desechamos porque se supondrá que es la misma persona.
 
 ## Conclusiones
-Detalles a tener en cuenta, son que el dron puede ver a una persona desde varios sitios. Una solución a este problema sería que el dron vaya guardandose los lugares donde ha visto gente y asi no repetir. De todas formas, puede ser que haya gente muy junta, por lo que el hecho de que pueda ver varias veces no puede llegar a ser un problema tan grave.
+El utilizar un filtro de color puede llegar a dar cierto error. Para que no falle, podemos intentar realizar un barrido mucho mas preciso, que es pasando mas veces por los sitios, pero esto llevaria a aumentar el tiempo de busqueda (se nos ahogan las personas :( ).
+
+El desechar personas si están muy cercas, es un parametro muy dificil de ajustar, ya que se puede dar el caso de que las personas estén bastante cerca unas de otras y puede dar error en algunos casos. De todas formas, ajustandolo bien, siempre encontrará a todas las personas, y como mucho, puede llegar a repetirlas.
 
 ## Solución final
-Como ya he comentado anteriormente, la solución que yo presento es un algoritmo de busqueda mediante opec CV que utiliza varios puntos dentro de una zona.
+En la solución que aporto, con el parametro de distancia entre personas que he establecido repite a la última. Esto es debido a que la primera vez que la ve, se encuentra con medio cuerpo, y la segunda vez que la ve, se encuentra con el otro medio, y la posición desde la que el robot la ve es ha variado bastante.
 
-[![Watch the video](https://img.youtube.com/vi/QfTngXre808/0.jpg)](https://www.youtube.com/watch?v=QfTngXre808)
+[![Watch the video](https://img.youtube.com/vi/jkwzOXD3BPU/0.jpg)](https://www.youtube.com/watch?v=jkwzOXD3BPU)
