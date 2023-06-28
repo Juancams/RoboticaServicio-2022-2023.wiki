@@ -32,9 +32,9 @@ Los laser frontal y trasero se utilizarán para evitar choques delanteros y tras
 ![](https://github.com/Juancams/RoboticaServicio-2021-2022/blob/main/P3/sensores.png?raw=true)
 
 ### Movimiento
-Tal y como hemos indicado anteriormente, lo único que habrá que hacer en nuestro coche es moverlo de forma lineal y angular, en función del estado en el que se encuentre. Conociendo la orientación de este sabremos cuando hay que parar de girar, tal y como hacemos los humanos a ojo en la vida real.
+Tal y como hemos indicado anteriormente, lo único que habrá que hacer en nuestro coche es moverlo de forma lineal y angular, en función del estado en el que se encuentre. Sabiendo que la posición inicial ha sido estar paralelo al coche, solo hace falta una medición te tiempos para saber cuanto estar realizando cada acción y podremos colocar el coche adecuadamente para este particular caso.
 
 ## Solución final
 Siguiendo los pasos con los que he descrito en mi máquina de estados, y que tal y como he dicho, es la forma como actuamos los humanos en la vida real, esta es la solución final para mi aparcamiento de coche de forma autónoma.
 
-[![Watch the video](https://img.youtube.com/vi/MxXQhUHC40g/0.jpg)](https://www.youtube.com/watch?v=MxXQhUHC40g)
+[![Watch the video](https://img.youtube.com/vi/KI0-pArPDNw/0.jpg)](https://www.youtube.com/watch?v=KI0-pArPDNw)
